@@ -1,0 +1,117 @@
+/* The graph and its evidence cards have the same pagination. */
+#net-view {
+  container-type: inline-size;
+}
+.edge-heading, .edge-pager, .edge-key, .edge-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.edge-heading {
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.edge-key, .edge-pager {
+  font-size: 12px;
+  color: var(--mid);
+}
+.edge-key span {
+  padding: 5px 10px;
+  background: #eef2f1;
+  border-radius: 7px;
+}
+.edge-key span:first-child, .cite-summary[data-edge="matched"] > strong {
+  color: #145c46;
+  background: #e4f4eb;
+}
+.edge-key span:nth-child(2), .cite-summary[data-edge="manual"] > strong {
+  color: #3e548f;
+  background: #ebf0ff;
+}
+#net-view > .hint {
+  margin: 10px 0 14px;
+}
+.net-edge {
+  cursor: pointer;
+}
+.net-edge:hover .directed, .net-edge:focus .directed {
+  stroke-width: 5px;
+}
+.net-edge:focus, .netgraph .interactive:focus {
+  outline: 2px solid #258468;
+  outline-offset: 5px;
+}
+#net-view .net {
+  grid-template-columns: minmax(0, 1fr) minmax(290px, 34%);
+  min-height: 0;
+}
+#net-view .netgraph {
+  padding: 14px;
+}
+#net-view .netdesc {
+  padding: 14px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-height: min(600px, 68vh);
+}
+.edge-peer + .edge-peer {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.edge-peer .edge-open {
+  color: var(--pine);
+  font-weight: 600;
+  display: flex;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+  justify-content: flex-start;
+  align-items: baseline;
+  padding: 0;
+}
+.edge-peer .edge-open:hover {
+  text-decoration: underline;
+}
+.edge-peer .edge-open svg {
+  flex: none;
+}
+.netdesc .cite-summary {
+  margin: 10px 0 18px;
+  padding: 0;
+  border: 0;
+  font-size: 13px;
+}
+.cite-summary > strong {
+  display: inline-block;
+  padding: 3px 7px;
+  font-size: 12px;
+  border-radius: 5px;
+}
+.cite-summary .edge-flow {
+  line-height: 1.5;
+  margin: 7px 0;
+  font-weight: 550;
+}
+.cite-summary .edge-facts {
+  line-height: 1.6;
+  margin: 0;
+  color: #475f56;
+}
+.netdesc .cite-summary blockquote {
+  margin: 8px 0;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  max-height: 150px;
+  overflow: auto;
+}
+.edge-actions .ref {
+  margin: 0;
+  font-size: 12px;
+}
+@container (max-width: 815px) {
+  #net-view .net { grid-template-columns: minmax(0,1fr); }
+  #net-view .netdesc { border-left: none; border-top: 1px solid var(--line); }
+  #net-view .netgraph svg { max-height: 390px; }
+}

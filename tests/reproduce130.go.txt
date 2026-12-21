@@ -1,0 +1,43 @@
+package main
+
+import (
+	"context"
+	"net/http"
+	"strings"
+	"testing"
+)
+
+// Copy this single file into a clean copy of either release, with plan_test.go.
+// Demonstrates that 1.3.0 produced the same message for different 200 bodies.
+func TestSynthetic130Signature(t *testing.T) {
+	data := "data: " + `{"type":"response.completed","response":{"status":"completed","output":[{"type":"message","role":"assistant","content":[{"type":"output_text","text":"SYNTHETIC"}]}]}}` + "\n\n"
+	for _, f := range []struct{ name, ct, body string }{
+		{"standard", "text/event-stream", data},
+		{"generic", "application/octet-stream", data},
+		{"missing", "", data},
+		{"nonstream", "application/json", `{"status":"completed","output":[]}`},
+		{"html", "text/html", "<!doctype html><html></html>"},
+		{"limit", "application/json", `{"error":{"code":"subscription_sharing_usage_limit_exceeded"}}`},
+		{"no-result", "text/plain", ""},
+		{"cut", "text/event-stream", strings.TrimSuffix(data, "\n")},
+	} {
+		calls := 0
+		client := planClient{planFakeTransport(func(*http.Request) (*http.Response, error) {
+			calls++
+			r := planReply(200, f.ct, f.body)
+			if f.ct == "" {
+				r.Header.Del("Content-Type")
+			}
+			return r, nil
+		})}
+		result, e := client.read(context.Background(), "SYNTH_AUTH", "catalog-model", "synthetic request", nil)
+		if calls != 1 || (e != nil && result != "") {
+			t.Fatal("unsafe result")
+		}
+		if e == nil {
+			t.Logf("%s: complete", f.name)
+		} else {
+			t.Logf("%s: %v", f.name, e)
+		}
+	}
+}

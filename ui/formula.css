@@ -1,0 +1,27 @@
+.eqwrap{height:100%;overflow:auto;padding:0 max(20px,calc((100% - 900px)/2)) 50px;background:#f8faf9}
+.eqbar,.eqfoot,.eqhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.eqbar{background:#f8faf9;position:sticky;top:0;padding:16px 0 12px;z-index:2;border-bottom:1px solid #dce6e0}
+.eqbar b{font-size:18px}.eqbar small{display:block;color:#537365;margin-top:4px}
+.eqbar select{width:auto;padding:7px;font-variant-numeric:tabular-nums}
+.eqempty,.eqnotice{padding:16px;color:#825221;background:#fff6e7;border-radius:12px}
+.eqcard{padding:16px 20px;background:white;border-radius:14px;margin:12px 0;border:1px solid #dfeae5}
+.eqcard summary{font-size:12px;color:#516c62;margin-top:9px;cursor:pointer}
+.eqcard pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7faf9;padding:10px}
+.eqhead b{flex:1;min-width:130px;overflow-wrap:anywhere;font-size:14px}
+.eqhead span{font-size:12px;color:#34685b;background:#eaf4f1;padding:4px 8px;border-radius:6px}
+.eq-doubt .eqhead span,.eqalt{color:#985120;background:#fff4df}
+.eqalt{padding:12px;font-size:13px;overflow:auto}
+.eqtex{overflow-x:auto;font-size:18px;padding:10px 4px}
+.eqfoot small,.linked-formula small{color:#61736b;font-size:12px;flex:1}
+.eqfoot button{font-size:12px;height:31px}
+.linked-formula{padding:10px 16px;border-left:3px solid #4b9484;background:#f5faf7;margin:12px 0}
+.eqcanvas{position:relative;margin:0 auto}.formula-box{position:absolute;outline:2px solid #d88819;outline-offset:4px;background:#ffce5645;pointer-events:none;border-radius:2px}
+#editTex{width:100%;font:14px/1.65 ui-monospace,monospace}
+#tabs{overflow-x:auto;flex-shrink:0}#tabs>button{flex-shrink:0}
+.eqreading{background:#e7f1eb;padding:13px 15px;color:#215844;border-radius:10px;cursor:pointer;font-size:14px}
+.eqreading .prose{cursor:text;background:white;padding:16px;overflow-wrap:anywhere;color:#22392f}
+.cite-summary blockquote{white-space:pre-wrap;overflow-wrap:anywhere;margin-inline:0;padding:10px 14px;background:#f5f8f6;border-left:3px solid #5b917f}
+
+.math-history { margin: 8px 0; overflow-wrap: anywhere; }
+.math-history code { display: block; white-space: pre-wrap; padding: 10px; border-radius: 8px; background: #f4f6f5; }
+.math-history p { margin: 8px 0 4px; font-size: 13px; color: #5a4c31; }

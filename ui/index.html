@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>虚空终端 · Akasha</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/vendor/katex/katex.min.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/diagnostics.css" />
+    <script src="/vendor/katex/katex.min.js" defer></script>
+    <link rel="stylesheet" href="/refpanel.css" />
+    <link rel="stylesheet" href="/formula.css" />
+    <link rel="stylesheet" href="/graph.css" />
+    <script src="/mathlayout.js" defer></script>
+    <script src="/mathtext.js" defer></script>
+    <script src="/mathassist.js" defer></script>
+    <script src="/refpanel.js" defer></script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <aside id="rail"></aside>
+    <main>
+      <header id="bar"></header>
+      <div id="stage"><div class="blank">正在打开本机论文库…</div></div>
+    </main>
+    <div id="shade"></div>
+    <section id="drawer"></section>
+    <dialog id="modal"></dialog>
+    <div id="notice" role="status"></div>
+    <div id="busy"></div>
+    <input id="picker" type="file" multiple hidden accept=".pdf,.txt,.md,.tex" /><input
+      id="jsonfile"
+      type="file"
+      hidden
+      accept=".json,.txt"
+    />
+  </body>
+</html>

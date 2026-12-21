@@ -1,0 +1,71 @@
+.pdfcheck {
+  display: block;
+  margin-block: 10px;
+  background: #f4f9f7;
+  border: 1px solid #d5e7de;
+  color: #235445;
+  font-size: 13px;
+  line-height: 1.65;
+  border-radius: 10px;
+  text-align: left;
+  white-space: normal;
+}
+.pdfcheck.pdfcheck-review {
+  background: #fff8ea;
+  border-color: #efdebc;
+  color: #75511c;
+}
+.pdfcheck summary {
+  padding: 9px 12px;
+}
+.pdfcheck-body {
+  padding: 0 12px 12px;
+}
+.pdfcheck-body p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: inherit;
+}
+.pdfcheck-list {
+  max-height: 205px;
+  overflow: auto;
+  background: white;
+  color: var(--ink);
+  border-radius: 7px;
+  margin: 9px 0;
+  border: 1px solid var(--line);
+  overscroll-behavior: contain;
+}
+.pdfcheck-list table {
+  width: 100%;
+  font-size: 12px;
+  border-collapse: collapse;
+}
+.pdfcheck-list td,
+.pdfcheck-list th {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.pdfcheck-list th {
+  position: sticky;
+  top: 0;
+  white-space: nowrap;
+  background: var(--pale);
+  color: var(--mid);
+}
+.pdfcheck-list button {
+  padding: 3px 0;
+  color: var(--accent);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.pdfcheck-body small {
+  font-size: 12px;
+}
+.textpage mark {
+  color: #4d391a;
+  background: #fff0a8;
+  border-bottom: 2px solid #eeb858;
+}
